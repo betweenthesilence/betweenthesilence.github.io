@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,300;6..12,400;6..12,600&display=swap">
 <style>
-  /* Layout: a Swiss poster opening (wide-tracked cyan line, rule, wireframe torus crossing the rule, circles after "silence", huge lime lowercase title, tracked catalogue line), then the same grid for the details. Colours and type taken from the We Ready (BTS013) cover file. */
+  /* Layout: a Swiss poster opening (wide-tracked cyan line, rule, wireframe torus crossing the rule, overlapping rings after "silence" at the height of its lowercase, Los Angeles and Contact on one line, huge lime lowercase title, tracked catalogue line), then the same grid for the details. Colours and type taken from the We Ready (BTS013) cover file. */
   :root {
     --bg: #393f45;        /* cover slate */
     --cream: #f3e7cc;     /* torus + catalogue line */
@@ -52,7 +52,7 @@
   .rings circle.filled { fill: var(--lime); }
 
   .stage { position: relative; container-type: inline-size; }
-  .torus { position: absolute; left: var(--tx, 64cqw); top: var(--ty, -4.4cqw); width: var(--tw, 48cqw); max-width: none; height: auto; z-index: 3; pointer-events: none; }
+  .torus { position: absolute; left: var(--tx, 68cqw); top: var(--ty, -6.5cqw); width: var(--tw, 40cqw); max-width: none; height: auto; z-index: 3; pointer-events: none; }
   .title {
     position: relative; z-index: 2; margin: 0; padding-top: var(--tp, 11cqw);
     width: 80%; display: flex; align-items: flex-end; gap: 3.2%;
@@ -60,10 +60,13 @@
   .title .wm { display: block; width: 77.8%; aspect-ratio: 750 / 201; background: var(--lime);
     -webkit-mask: url("bts-wordmark.png") left bottom / contain no-repeat;
     mask: url("bts-wordmark.png") left bottom / contain no-repeat; }
-  .title .rg { display: block; width: 20.4%; height: auto; margin-bottom: 0.3%; }
-  .title .rg circle { stroke: var(--lime); stroke-width: 3; fill: none; }
-  .title .rg circle.filled { fill: var(--lime); }
-  .catline { position: relative; z-index: 2; margin: clamp(18px, 2.4vw, 28px) 0 0; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; font-size: 12px; color: var(--cream); }
+  /* Rings: same height as the lowercase of "silence" (120 of the wordmark's 201 units), sitting on its baseline. --u is one wordmark unit. */
+  .title { --u: calc(80cqw * 0.778 / 750); }
+  .title .wm { flex: none; }
+  .title .rg { display: block; flex: none; height: calc(120 * var(--u)); width: calc(120 * 2.0605 * var(--u)); margin-bottom: var(--u); background: var(--lime);
+    -webkit-mask: url("bts-rings.png") center / contain no-repeat; mask: url("bts-rings.png") center / contain no-repeat; }
+  /* Los Angeles sits on the Contact line, right-aligned to the end of the rings (85.32% of the stage on desktop, 98.1% on phones). */
+  .catline { position: relative; z-index: 2; width: 85.32%; text-align: right; margin: clamp(30px, 4vw, 48px) 0 0; line-height: 16px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; font-size: 12px; color: var(--cream); }
 
   /* Details */
   .details { display: grid; gap: clamp(44px, 6vw, 72px); padding-block: clamp(28px, 4vw, 48px) 40px; }
@@ -74,9 +77,9 @@
   .area .name { margin: 0; font-weight: 400; font-size: 19px; color: var(--lime); }
   .area p { margin: 0; color: var(--muted); font-size: 15px; }
 
-  .contact { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; border-top: 3px solid var(--rule); padding-top: 24px; }
-  .contact .who { margin: 0; font-size: 15px; color: var(--muted); }
-  .email-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 6px; }
+  .contact { position: relative; z-index: 2; margin-top: -16px; }
+  .contact .label { line-height: 16px; }
+  .email-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
   .email { font-weight: 400; font-size: clamp(16px, 1.8vw, 19px); color: var(--cream); text-decoration: none; border-bottom: 1px solid var(--rule); user-select: all; overflow-wrap: anywhere; }
   .email:hover, .email:focus-visible { border-bottom-color: var(--lime); }
   .copy { font: 600 11px/1 var(--display); letter-spacing: 0.12em; text-transform: uppercase; color: var(--bg); background: var(--cream); border: 0; border-radius: 999px; padding: 7px 12px; cursor: pointer; }
@@ -104,8 +107,9 @@
   @media (max-width: 860px) { .stage { --tp: 12.1cqw; } }
   @media (max-width: 700px) {
     .areas, .contact { grid-template-columns: 1fr; }
-    .stage { --tw: 64cqw; --tx: 50cqw; --ty: max(-8.6cqw, -32px); --tp: calc(31.5cqw - 18px); }
-    .title { width: 92%; }
+    .stage { --tw: 50cqw; --tx: 55cqw; --ty: max(-11cqw, -40px); --tp: calc(31.5cqw - 18px); }
+    .title { width: 92%; --u: calc(92cqw * 0.778 / 750); }
+    .catline { width: 98.1%; }
         .wrap { padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
     .poster { padding-block: 28px 24px; }
     .kicker { font-size: 12px; letter-spacing: 0.16em; }
@@ -113,7 +117,7 @@
     .details { gap: 36px; padding-block: 32px 28px; }
     .areas { gap: 24px; padding-top: 20px; }
     .area .name { font-size: 18px; }
-    .contact, .clients { padding-top: 20px; }
+    .clients { padding-top: 20px; }
     .email { font-size: 16px; }
     .clients .logos { grid-template-columns: repeat(3, minmax(0, 1fr)); justify-items: center; gap: 26px 16px; }
     .clients .logos li { justify-content: center; }
@@ -131,9 +135,18 @@
   </div>
   <div class="stage">
     <img class="torus" src="torus-sm.png" alt="" width="1400" height="978">
-    <h1 class="title" role="img" aria-label="Between The Silence"><span class="wm"></span><svg class="rg" viewBox="0 0 136 42" aria-hidden="true"><circle cx="20" cy="21" r="18"/><circle class="filled" cx="68" cy="21" r="18"/><circle cx="116" cy="21" r="18"/></svg></h1>
+    <h1 class="title" role="img" aria-label="Between The Silence"><span class="wm"></span><span class="rg"></span></h1>
   </div>
   <p class="catline">Los Angeles</p>
+  <section class="contact" aria-label="Contact">
+    <div>
+      <p class="label">Contact</p>
+      <div class="email-row">
+        <a class="email" href="mailto:gabriela@betweenthesilence.com">gabriela@betweenthesilence.com</a>
+        <button class="copy" type="button" id="copy-gabriela" data-email="gabriela@betweenthesilence.com">Copy</button>
+      </div>
+    </div>
+  </section>
 </header>
 
 <main class="details wrap">
@@ -161,17 +174,6 @@
         <p>Multi-sensory music-based sound and visual experiences.</p>
       </li>
     </ul>
-  </section>
-
-  <section class="contact" aria-label="Contact">
-    <div>
-      <p class="label">Contact</p>
-      <p class="who">Gabriela</p>
-      <div class="email-row">
-        <a class="email" href="mailto:gabriela@betweenthesilence.com">gabriela@betweenthesilence.com</a>
-        <button class="copy" type="button" id="copy-gabriela" data-email="gabriela@betweenthesilence.com">Copy</button>
-      </div>
-    </div>
   </section>
 
   <section class="clients" aria-label="Selected clients">

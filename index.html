@@ -52,19 +52,10 @@
   .rings circle.filled { fill: var(--lime); }
 
   .stage { position: relative; container-type: inline-size; }
-  .torus { position: absolute; left: var(--tx, 68cqw); top: var(--ty, -6.5cqw); width: var(--tw, 40cqw); max-width: none; height: auto; z-index: 3; pointer-events: none; }
-  .title {
-    position: relative; z-index: 2; margin: 0; padding-top: var(--tp, 11cqw);
-    width: 80%; display: flex; align-items: flex-end; gap: 3.2%;
-  }
-  .title .wm { display: block; width: 77.8%; aspect-ratio: 750 / 201; background: var(--lime);
-    -webkit-mask: url("bts-wordmark.png") left bottom / contain no-repeat;
-    mask: url("bts-wordmark.png") left bottom / contain no-repeat; }
-  /* Rings: same height as the lowercase of "silence" (120 of the wordmark's 201 units), sitting on its baseline. --u is one wordmark unit. */
-  .title { --u: calc(80cqw * 0.778 / 750); }
-  .title .wm { flex: none; }
-  .title .rg { display: block; flex: none; height: calc(120 * var(--u)); width: calc(120 * 2.0605 * var(--u)); margin-bottom: var(--u); background: var(--lime);
-    -webkit-mask: url("bts-rings.png") center / contain no-repeat; mask: url("bts-rings.png") center / contain no-repeat; }
+  .torus { position: absolute; left: var(--tx, 68cqw); top: var(--ty, -7.5cqw); width: var(--tw, 40cqw); max-width: none; height: auto; z-index: 3; pointer-events: none; }
+  /* Wordmark and rings: D's lockup file (bts-lockup.svg, from bts-wordmark-and-logo-lime.svg, 2 Dec 2026), lime baked in. Right edge lines up with Los Angeles. */
+  .title { position: relative; z-index: 2; margin: 0; padding-top: var(--tp, 11cqw); width: 85.32%; }
+  .title img { display: block; width: 100%; height: auto; }
   /* Los Angeles sits on the Contact line, right-aligned to the end of the rings (85.32% of the stage on desktop, 98.1% on phones). */
   .catline { position: relative; z-index: 2; width: 85.32%; text-align: right; margin: clamp(30px, 4vw, 48px) 0 0; line-height: 16px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; font-size: 12px; color: var(--cream); }
 
@@ -108,7 +99,7 @@
   @media (max-width: 700px) {
     .areas, .contact { grid-template-columns: 1fr; }
     .stage { --tw: 50cqw; --tx: 55cqw; --ty: max(-11cqw, -40px); --tp: calc(31.5cqw - 18px); }
-    .title { width: 92%; --u: calc(92cqw * 0.778 / 750); }
+    .title { width: 98.1%; }
     .catline { width: 98.1%; }
         .wrap { padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
     .poster { padding-block: 28px 24px; }
@@ -135,7 +126,7 @@
   </div>
   <div class="stage">
     <img class="torus" src="torus-sm.png" alt="" width="1400" height="978">
-    <h1 class="title" role="img" aria-label="Between The Silence"><span class="wm"></span><span class="rg"></span></h1>
+    <h1 class="title"><img src="bts-lockup.svg" alt="Between The Silence" width="1798" height="327"></h1>
   </div>
   <p class="catline">Los Angeles</p>
   <section class="contact" aria-label="Contact">
